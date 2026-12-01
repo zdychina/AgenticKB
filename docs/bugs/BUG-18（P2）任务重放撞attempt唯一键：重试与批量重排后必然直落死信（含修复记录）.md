@@ -66,10 +66,15 @@ dead_letter embedding 任务（1bb10bce / 9135720f / b76c77ac / e777b139）：
 
 - 单测：`python -m pytest llm_service/tests -q` → **157 passed + 5 既有 skip**
   （基线 153+5，新增 4 例全过：批量清行锚 1 + 单任务 3）。
-- 生产复验（待部署后执行）：生产仍留守证语料——4 条 dead_letter（含本单 §1 的 4 个 id）
-  + 冒烟成功任务 30a8dd90 作对照。部署后重放 4 条，期望全部 `succeeded` 且向量 1024 维
-  （1bb10bce 为挖掘链路语料、其余为直连语料；e777b139 为 03:40 挖掘收尾自致，回归记录
-  遗留物清单当时只记了 3 条）。
+- **生产复验（2026-12-01，1.1.56 apply 后）**：重放 4 条死信语料——
+  `9135720f / b76c77ac / e777b139` 即刻 `succeeded`（attempt=1、向量 1024 维、
+  旧 1113 attempt 行已清）；`1bb10bce`（generic 域）首轮仍回死信但**性质已从"撞键秒死"
+  变为真实业务失败**（3 次新 attempt 均为 59~102ms 真调用、部署后零 Safety-net 日志），
+  定性为 generic 域覆盖内联旧 key 所属账户无余额（与全局新 key 指纹不一致，embedding+
+  rerank 两段同源）——按运维决策删除 `llm_service.domains/generic.yaml` 的
+  embedding/rerank 段回落全局（备份服务器 `/root/generic.yaml.bak-20261201`），
+  `reload-config` 热生效后再次重放 `succeeded`（3 条 1024 维向量）。**死信最终清零，
+  BUG-06 真实重放闭环**。
 
 ## 6 相关文件（行号按修复后 master）
 

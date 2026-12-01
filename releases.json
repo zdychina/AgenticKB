@@ -11,7 +11,7 @@
         "测试：新增 4 例（批量清行回归锚 + dry_run 不清行断言 + 漂移任务不清 + 单任务 UPDATE/DELETE 同事务/400/404），llm_service/tests 全量 157 passed + 5 既有 skip（基线 153+5）",
         "发现过程：BUG-01 充值复验会话（2026-12-01）重放 4 条死信语料暴露——dry_run 预览与 requeued=4 均正常，任务却在 11~18ms 内直落死信（对照冒烟任务 235ms 真调用成功出 1024 维向量），llm_service.log Safety-net 栈实锤 UniqueViolation；BUG-06 单测只锁重排 SQL 字段语义、从未在带历史 attempt 行的库上重新执行，此前生产回归也只做了 dry_run",
         "同会话生产复验收获：BUG-01 成功路径双重闭环（冒烟 1024 维向量 + 挖掘端到端 v3 库 17 条向量全 1024 维）、BUG-07 组合态三态闭环（completed+has_failures+partial_success 实测产出，损坏 pdf 扩展名过白名单解析必败构造 1 成 1 败）、reload-config 热加载链路验证（mtime 缓存失效，改 yaml 无需重启）；详见 docs/bugs 回归记录 §8 与 BUG-18 问题单",
-        "部署状态：备档——随 1.1.56 提交打包，pack --code-only 增量流 apply 上线（仅重启 llm_service）后更新为已部署"
+        "部署状态：已部署——2026-12-01 pack --code-only 增量流 apply 上线（1.1.55→1.1.56，全链服务重启+健康检查通过）；上线后重放 4 条死信语料全部 succeeded（attempt=1、向量 1024 维、旧 1113 attempt 行已清、死信清零），BUG-06 真实重放闭环；期间发现并按决策处理一项环境配置：generic 域覆盖内联旧 key（无余额账户，备份于服务器 /root/generic.yaml.bak-20261201），已删 embedding/rerank 段回落全局新 key"
       ]
     },
     {
