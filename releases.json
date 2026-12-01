@@ -1,6 +1,26 @@
 {
-  "current": "1.1.54",
+  "current": "1.1.55",
   "releases": [
+    {
+      "version": "1.1.55",
+      "released_at": "2026-12-01",
+      "title": "BUG-07–17 修复批次：MCP 连接期拒钥、一张网上游类别化、检索指标口径、前端体验与帮助补全",
+      "changes": [
+        "BUG-07：KB Run 列表透传 has_failures/partial_success，前端黄标「完成（N 篇失败）」——部分失败不再伪装全绿",
+        "BUG-08：权限/冲突类 4xx detail 可读化——稳定码+中文文案全量统一（前端 apiErrorDetail 呈现）",
+        "BUG-09：前端未知路由加 404 兜底页，消除白屏",
+        "BUG-10：服务端校验三态反馈——面板区分运行/通过/失败并展示执行顺序",
+        "BUG-11：检索记录指标口径显式化——all_operations/search_calls 改名、失败率统一检索口径",
+        "BUG-12：待复现，未修复（仅勘误挂账，原始数据三环境均已丢失，无代码变更）",
+        "BUG-13：MCP 连接期拒钥——auth 层挂 McpKeyTokenVerifier，无效 key initialize 即 401 不建会话、轮换后同 session 下次调用 401（逐调用二次校验保留，双验）；UI 轮换确认弹窗补旧钥失效语义（zh/en）",
+        "BUG-14：一张网上游失败稳定类别化——client 非 2xx 分流（4xx 快速失败、401/403 归 onenet_auth_error、5xx/形状异常退避重试），search/probe/toc/resync 统一 OnenetQueryError→502 稳定码+中文文案；前端 handleError 取响应体 detail",
+        "BUG-15：restore 响应加 needs_grants 机器可读字段（恢复=只找回身份、权限清空，member 启用前须先重新授域）；帮助中心第 20 章补用户管理 API 路径清单并修正恢复语义行",
+        "BUG-16：概览两枚口径徽标补 loading 门（改判非缺陷后的体验改进，加载期不再闪 0）",
+        "BUG-17：帮助中心补 0 vectors 类故障排查条目与范式 embedding 对照（第 42 章排障行+四步判定+临时降级三步；第 18 章模板表补「需要 embedding 服务」列）",
+        "变更面：knowledge_mining/mcp_server/kb-ui；Java serving 零变更，jar 复用 1.1.53/54 版",
+        "部署状态：已部署——2026-12-01 生产经 plan=bootstrap 原生流切 v3 新库（coremasterkb_v3）后本包 apply 上线（原「备档未部署」系切库前旧文，当日更正）；上线当日 BUG-01~17 全量回归通过，记录见 docs/bugs/BUG-01~17 生产回归记录（1.1.55，2026-12-01）.md"
+      ]
+    },
     {
       "version": "1.1.54",
       "released_at": "2026-11-26",
