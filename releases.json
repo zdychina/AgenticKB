@@ -1,6 +1,19 @@
 {
-  "current": "1.1.55",
+  "current": "1.1.56",
   "releases": [
+    {
+      "version": "1.1.56",
+      "released_at": "2026-12-01",
+      "title": "BUG-18 修复：任务重放撞 attempt 唯一键——重试与批量重排后必然直落死信",
+      "changes": [
+        "BUG-18（P2，生产实测发现）：重试端点与批量重排（retry_task / retry-batch）重排时清零 attempt_count 但不清历史 agent_llm_attempts 行，worker 以 attempt_no = attempt_count+1 从 1 重新编起撞 (task_id, attempt_no) 唯一键，异常落入安全网 fail 白烧重试次数直落死信——重放功能对一切可重试任务（必有历史 attempt 行）实际失效，单任务重试与批量同病；LeaseRecovery 崩溃恢复路径不受影响（走 fail() 递增不重置）",
+        "修复：两个端点的重排 UPDATE 与 DELETE 历史 attempt 行放进同一事务——批量侧只清守卫 UPDATE RETURNING 命中的任务（圈定后漂移到 running 的保留自身记录）；UPDATE 行锁保证提交前 worker 无法认领，无竞态；事件表保留完整审计，可重试任务按定义无成功 result 行无需清理",
+        "测试：新增 4 例（批量清行回归锚 + dry_run 不清行断言 + 漂移任务不清 + 单任务 UPDATE/DELETE 同事务/400/404），llm_service/tests 全量 157 passed + 5 既有 skip（基线 153+5）",
+        "发现过程：BUG-01 充值复验会话（2026-12-01）重放 4 条死信语料暴露——dry_run 预览与 requeued=4 均正常，任务却在 11~18ms 内直落死信（对照冒烟任务 235ms 真调用成功出 1024 维向量），llm_service.log Safety-net 栈实锤 UniqueViolation；BUG-06 单测只锁重排 SQL 字段语义、从未在带历史 attempt 行的库上重新执行，此前生产回归也只做了 dry_run",
+        "同会话生产复验收获：BUG-01 成功路径双重闭环（冒烟 1024 维向量 + 挖掘端到端 v3 库 17 条向量全 1024 维）、BUG-07 组合态三态闭环（completed+has_failures+partial_success 实测产出，损坏 pdf 扩展名过白名单解析必败构造 1 成 1 败）、reload-config 热加载链路验证（mtime 缓存失效，改 yaml 无需重启）；详见 docs/bugs 回归记录 §8 与 BUG-18 问题单",
+        "部署状态：备档——随 1.1.56 提交打包，pack --code-only 增量流 apply 上线（仅重启 llm_service）后更新为已部署"
+      ]
+    },
     {
       "version": "1.1.55",
       "released_at": "2026-12-01",
