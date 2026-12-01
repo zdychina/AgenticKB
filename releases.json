@@ -10,7 +10,7 @@
         "修复：两个端点的重排 UPDATE 与 DELETE 历史 attempt 行放进同一事务——批量侧只清守卫 UPDATE RETURNING 命中的任务（圈定后漂移到 running 的保留自身记录）；UPDATE 行锁保证提交前 worker 无法认领，无竞态；事件表保留完整审计，可重试任务按定义无成功 result 行无需清理",
         "测试：新增 4 例（批量清行回归锚 + dry_run 不清行断言 + 漂移任务不清 + 单任务 UPDATE/DELETE 同事务/400/404），llm_service/tests 全量 157 passed + 5 既有 skip（基线 153+5）",
         "发现过程：BUG-01 充值复验会话（2026-12-01）重放 4 条死信语料暴露——dry_run 预览与 requeued=4 均正常，任务却在 11~18ms 内直落死信（对照冒烟任务 235ms 真调用成功出 1024 维向量），llm_service.log Safety-net 栈实锤 UniqueViolation；BUG-06 单测只锁重排 SQL 字段语义、从未在带历史 attempt 行的库上重新执行，此前生产回归也只做了 dry_run",
-        "同会话生产复验收获：BUG-01 成功路径双重闭环（冒烟 1024 维向量 + 挖掘端到端 v3 库 17 条向量全 1024 维）、BUG-07 组合态三态闭环（completed+has_failures+partial_success 实测产出，损坏 pdf 扩展名过白名单解析必败构造 1 成 1 败）、reload-config 热加载链路验证（mtime 缓存失效，改 yaml 无需重启）；详见 docs/bugs 回归记录 §8 与 BUG-18 问题单",
+        "同会话生产复验收获：BUG-01 成功路径双重闭环（冒烟 1024 维向量 + 挖掘端到端 v3 库 17 条向量全 1024 维）、BUG-07 组合态三态闭环（completed+has_failures+partial_success 实测产出，损坏 pdf 扩展名过白名单解析必败构造 1 成 1 败）、reload-config 热加载链路验证（mtime 缓存失效，改 yaml 无需重启）；详见 docs/bugs/BUG-01~18 生产回归记录（合并重写版）与 BUG-18 问题单",
         "部署状态：已部署——2026-12-01 pack --code-only 增量流 apply 上线（1.1.55→1.1.56，全链服务重启+健康检查通过）；上线后重放 4 条死信语料全部 succeeded（attempt=1、向量 1024 维、旧 1113 attempt 行已清、死信清零），BUG-06 真实重放闭环；期间发现并按决策处理一项环境配置：generic 域覆盖内联旧 key（无余额账户，备份于服务器 /root/generic.yaml.bak-20261201），已删 embedding/rerank 段回落全局新 key"
       ]
     },
@@ -31,7 +31,7 @@
         "BUG-16：概览两枚口径徽标补 loading 门（改判非缺陷后的体验改进，加载期不再闪 0）",
         "BUG-17：帮助中心补 0 vectors 类故障排查条目与范式 embedding 对照（第 42 章排障行+四步判定+临时降级三步；第 18 章模板表补「需要 embedding 服务」列）",
         "变更面：knowledge_mining/mcp_server/kb-ui；Java serving 零变更，jar 复用 1.1.53/54 版",
-        "部署状态：已部署——2026-12-01 生产经 plan=bootstrap 原生流切 v3 新库（coremasterkb_v3）后本包 apply 上线（原「备档未部署」系切库前旧文，当日更正）；上线当日 BUG-01~17 全量回归通过，记录见 docs/bugs/BUG-01~17 生产回归记录（1.1.55，2026-12-01）.md"
+        "部署状态：已部署——2026-12-01 生产经 plan=bootstrap 原生流切 v3 新库（coremasterkb_v3）后本包 apply 上线（原「备档未部署」系切库前旧文，当日更正）；上线当日 BUG-01~17 全量回归通过，记录见 docs/bugs/BUG-01~18 生产回归记录（1.1.55→1.1.56，2026-12-01）.md（同日三轮会话合并重写版）"
       ]
     },
     {
