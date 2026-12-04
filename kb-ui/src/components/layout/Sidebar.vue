@@ -46,7 +46,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   Monitor, Management, Key,
-  Cpu, Setting, Connection, Files, Share, UserFilled, Tickets, Grid,
+  Cpu, Setting, Connection, Files, Share, UserFilled, Tickets, Grid, Link,
   MagicStick, QuestionFilled,
 } from '@element-plus/icons-vue'
 import { useDomainStore } from '@/stores/domain'
@@ -66,8 +66,8 @@ const locale = useLocaleStore()
 const logoSrc = computed(() => (brand.icon.trim() ? resolveIcon(brand.icon) : ''))
 
 // 导航项顺序（2026-10-19 用户定稿）：概览→知识库→检索记录→MCP接入→
-// 挖掘范式→检索范式→一张网接入→制作工作台→知识制品→LLM服务→用户管理→
-// 系统设置；帮助不占导航项——沉到左下角问号图标（平台指南全书）。
+// 挖掘范式→检索范式→一张网接入→制作工作台→知识制品→本体管理→LLM服务→
+// 用户管理→系统设置；帮助不占导航项——沉到左下角问号图标（平台指南全书）。
 // 批次6：独立"检索"菜单下线——检索入口收进知识库详情的"检索" tab（全走检索范式）。
 // 批次8 M0（24 号 §5.10-§5.16）：实体图谱/本体版本/本体图谱三菜单注释下线
 // （研究线代码保留，路由与视图不动；未来启用需重新闭环设计）。
@@ -90,6 +90,8 @@ const ALL_NAV = [
   // 暂不引导普通用户——仅前端菜单隐藏（复用 'domain-users'，与制作工作台同门）；
   // 后端权限不动、路由不加门（手输 URL 仍可达，属产品性隐藏非安全门）。
   { path: '/artifacts', labelKey: 'nav.artifacts', icon: Grid, access: 'domain-users' },
+  // 67号：本体管理（域成员只读可进；写操作按域管理员显隐，后端强校验）
+  { path: '/ontology', labelKey: 'nav.ontology', icon: Link, access: 'all' },
   { path: '/llm', labelKey: 'nav.llm', icon: Cpu, access: 'site-admin' },
   { path: '/users', labelKey: 'nav.users', icon: UserFilled, access: 'domain-users' },
   { path: '/settings', labelKey: 'nav.settings', icon: Setting, access: 'site-admin' },

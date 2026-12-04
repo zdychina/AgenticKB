@@ -20,7 +20,9 @@ CURRENT_SCHEMA_VERSION = "2026.09.user-lifecycle-retrieval-v1"
 # S1 文件格式支持补全：加 014（快照 MIME 白名单放宽，legacy office）后刷新。
 # S2 文件格式支持补全：加 015（快照 MIME 白名单放宽，csv/json）后刷新。
 # S3 文件格式支持补全：加 016（快照 MIME 白名单放宽，image png/jpeg）后刷新。
-CURRENT_SCHEMA_CHECKSUM = "c2dcb652ddc31c9d70de332ab6b3247d08deae93b2a8e3a2f44d899027ece262"
+# 2026-12-04 本体管理移植（自 master fork 线 67号）：加双 012
+# （core/20261117_012_ontology_library，id 沿用 master 原号与两线合并对齐）后刷新。
+CURRENT_SCHEMA_CHECKSUM = "8687c74e46e5843a30f1dbe7303e75e129f4ca2d466d8e45a2c07699af500a8d"
 SCHEMA_MARKER_ID = f"schema/{CURRENT_SCHEMA_VERSION}"
 MIGRATION_LEDGER_TABLE = "cmkb_schema_migrations"
 LEGACY_COMPAT_TABLES: tuple[str, ...] = ("mcp_open_kbs", "mcp_access")
@@ -99,7 +101,7 @@ FORMAL_TABLES: frozenset[str] = frozenset({
     "kb_wiki_page_units",
     # wiki 目录草稿（66号批次1，迁移 011）：设计态 toc，发布时冻结进 revisions
     "kb_wiki_tocs",
-    # 知识制品工作台（67号 MVP，迁移 012）：登记/成员/来源/运行/输出/绑定/导出
+    # 知识制品工作台（upstream 67号 MVP，迁移 012）：登记/成员/来源/运行/输出/绑定/导出
     "kb_workspaces",
     "kb_workspace_members",
     "kb_workspace_sources",
@@ -107,6 +109,14 @@ FORMAL_TABLES: frozenset[str] = frozenset({
     "kb_workspace_run_outputs",
     "kb_workspace_output_bindings",
     "kb_workspace_exports",
+    # 本体管理六表（fork 67号批次1，迁移 012）：类型层（库/本体/属性/关系）+
+    # 实例层（语义对象/语义关系）
+    "ontology_libraries",
+    "ontologies",
+    "ontology_attributes",
+    "ontology_relations",
+    "semantic_objects",
+    "semantic_relations",
     # VLM 图片图注缓存（图片VLM方案B，迁移 013）：方案A/B 共用
     "asset_figure_caption_cache",
 })
@@ -117,7 +127,8 @@ EXPECTED_PHYSICAL_TABLES = EXPECTED_FORMAL_TABLES + 1
 # Java log exists and the unified ledger does not yet exist. The kb_* artifact
 # six-table set (61号), the key-open-artifacts table (008), and the wiki
 # foundation four-table set (63号批次1，迁移 010：kb_artifact_sources 与 wiki 专有
-# 三表), and the wiki toc draft table (66号批次1，迁移 011) are new in this
+# 三表), and the wiki toc draft table (66号批次1，迁移 011), and the ontology
+# management six-table set (fork 67号批次1，迁移 012) are new in this
 # release, so they are subtracted alongside the access-ledger pair when
 # reconstructing the previous release baseline——
 # 漏减会让 validate_supported_rebase_source 拒认 1.1.15 源库（一跳升级被误判）。
@@ -140,7 +151,8 @@ PREVIOUS_RELEASE_TABLES: frozenset[str] = frozenset(
             "kb_wiki_page_links",
             "kb_wiki_page_units",
             "kb_wiki_tocs",
-            # 67号工作台七表（迁移 012）本版新增，源库必然缺席，一并从上一版基线扣除
+            # 67号工作台七表（upstream 线，迁移 012）与本体管理六表（fork 线，
+            # 迁移 012）本版新增，源库必然缺席，一并从上一版基线扣除
             "kb_workspaces",
             "kb_workspace_members",
             "kb_workspace_sources",
@@ -148,6 +160,12 @@ PREVIOUS_RELEASE_TABLES: frozenset[str] = frozenset(
             "kb_workspace_run_outputs",
             "kb_workspace_output_bindings",
             "kb_workspace_exports",
+            "ontology_libraries",
+            "ontologies",
+            "ontology_attributes",
+            "ontology_relations",
+            "semantic_objects",
+            "semantic_relations",
             # VLM 图注缓存表（迁移 013）本版新增，一并从上一版基线扣除
             "asset_figure_caption_cache",
         }
@@ -186,5 +204,5 @@ RETIRED_TABLES: tuple[str, ...] = (
 if len(RETIRED_TABLES) != len(set(RETIRED_TABLES)):  # pragma: no cover - import guard
     raise RuntimeError("RETIRED_TABLES contains duplicates")
 
-if EXPECTED_FORMAL_TABLES != 74:  # pragma: no cover - import guard
-    raise RuntimeError("FORMAL_TABLES must contain exactly 74 names")
+if EXPECTED_FORMAL_TABLES != 80:  # pragma: no cover - import guard
+    raise RuntimeError("FORMAL_TABLES must contain exactly 80 names")

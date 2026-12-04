@@ -1,6 +1,6 @@
 /** 壳层文案字典（2026-11-20 批次原样平移）。 */
 export const zhShell = {
-  // Sidebar 导航（ALL_NAV 12 项）
+  // Sidebar 导航（ALL_NAV 13 项：含 fork 线本体管理）
   'nav.dashboard': '概览',
   'nav.kb': '知识库',
   'nav.retrievalRecords': '检索记录',
@@ -10,6 +10,7 @@ export const zhShell = {
   'nav.onenet': '一张网接入',
   'nav.workspaces': '制作工作台',
   'nav.artifacts': '知识制品',
+  'nav.ontology': '本体管理',
   'nav.llm': 'LLM 服务',
   'nav.users': '用户管理',
   'nav.settings': '系统设置',
@@ -19,6 +20,7 @@ export const zhShell = {
   'title.dashboard': '概览',
   'title.workspaces': '制作工作台',
   'title.artifacts': '知识制品',
+  'title.ontology': '本体管理',
   'title.kb': '知识库',
   'title.miningWorkflows': '挖掘范式',
   'title.paradigm': '检索范式',

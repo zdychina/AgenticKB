@@ -86,6 +86,9 @@ const pageTitles: Record<string, string> = {
   'workspace-detail': 'title.workspaces',
   artifacts: 'title.artifacts',
   'artifact-detail': 'title.artifacts',
+  // 67号：本体管理（fork 线；库列表与库详情同标题）
+  'ontology-libraries': 'title.ontology',
+  'ontology-library-detail': 'title.ontology',
   kb: 'title.kb',
   'kb-detail': 'title.kb',
   'kb-run-detail': 'title.kb',

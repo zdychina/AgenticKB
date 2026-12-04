@@ -27,6 +27,10 @@ MIRROR_PAIRS = [
      "databases/migrations/core/20261103_011_wiki_toc.sql"),
     ("databases/kb/schemas/021_kb_workspaces.sql",
      "databases/migrations/core/20261116_012_kb_workspaces.sql"),
+    # fork 67号（2026-12-04 自 master 移植）：本体库六表（合并改号 021→022，
+    # 迁移 id 沿用 master 原号不变）
+    ("databases/kb/schemas/022_ontology_library.sql",
+     "databases/migrations/core/20261117_012_ontology_library.sql"),
 ]
 
 

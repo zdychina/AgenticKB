@@ -80,3 +80,10 @@ migrations:
     path: core/20261125_016_image_mime_snapshot.sql
     mode: online_expand
     checksum: 1d37d932f8d6a292b10c631c1d05bfa259f0dc28c12cf900512ed2c9d8613404
+  # 67号本体管理（fork 线移植，2026-12-04）：id 沿用 master 原号（双 012——
+  # 与 20261116_012_kb_workspaces 各自用掉 012，id 含日期+表名全局唯一，
+  # ledger 按整串 id 记账；两线同 id 保证未来合并时 ledger 身份一致）。
+  - id: core/20261117_012_ontology_library
+    path: core/20261117_012_ontology_library.sql
+    mode: online_expand
+    checksum: 773aee123a4ac0916c8dddda996c0ecf1c16071262688eea11520baa2d9eb28c
